@@ -1,0 +1,61 @@
+perfil: telao
+voz: feminina
+marca:
+  nome: Vizinhança Viva
+  cor_primaria: "#0f766e"
+  cor_secundaria: "#f59e0b"
+app:
+  url: http://127.0.0.1:8765/index.html
+trilha: padrao
+cenas:
+  - id: 01-abertura
+    tipo: abertura
+    objetivo: Despertar interesse
+    titulo: Vizinhança Viva
+    subtitulo: A sua comunidade em um só lugar
+    narracao: Quantas coisas boas acontecem perto de você, e você nem fica sabendo?
+  - id: 02-problema
+    tipo: texto
+    objetivo: Mostrar o problema
+    titulo: A informação se perde
+    topicos: [Avisos espalhados em grupos, Datas esquecidas, Pouca participação]
+    narracao: Hoje, a informação se perde. São avisos espalhados em vários grupos. Datas que ninguém lembra. E gente que queria participar, mas não soube a tempo.
+    transicao: subir
+  - id: 03-inicio
+    tipo: tela
+    objetivo: Apresentar a tela inicial
+    titulo: Tudo começa aqui
+    url: "#/inicio"
+    narracao: Com o Vizinhança Viva, tudo fica à vista. Logo na entrada, você vê os eventos da semana, as campanhas abertas e quantos vizinhos já estão participando.
+    acoes:
+      - {frase: 2, zoom: "css=.g >> nth=0", segundos: 4}
+      - {em: 9.2, rolar: 300}
+    transicao: lado
+  - id: 04-participar
+    tipo: tela
+    objetivo: Demonstrar a busca e a confirmação
+    titulo: Encontre e participe
+    url: "#/eventos"
+    narracao: Quer encontrar um evento? É só digitar o nome. Um toque em participar, e a sua presença está confirmada.
+    acoes:
+      - {frase: 2, digitar: {em: Buscar evento, texto: horta}}
+      - {frase: 3, clicar: Participar}
+      - {destacar: "Presença confirmada!", segundos: 2}
+  - id: 05-celular
+    tipo: tela
+    moldura: celular
+    objetivo: Mostrar que funciona no celular
+    titulo: Também no celular
+    subtitulo: O mesmo aplicativo, na palma da mão
+    url: "#/campanhas"
+    narracao: E funciona também no celular. Acompanhe as campanhas de onde você estiver.
+    acoes:
+      - {frase: 2, destacar: "css=.c >> nth=0", segundos: 2}
+    transicao: aproximar
+  - id: 06-final
+    tipo: encerramento
+    objetivo: Chamar para a ação
+    titulo: Participe da sua comunidade
+    chamada: Aponte a câmera e acesse
+    link: https://exemplo.com
+    narracao: Vizinhança Viva. A sua comunidade começa com você. Aponte a câmera do celular e comece hoje mesmo!

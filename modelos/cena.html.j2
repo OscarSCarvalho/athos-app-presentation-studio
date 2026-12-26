@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="landscape">
+<head>
+<meta charset="utf-8">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:"{{ fonte }}";src:url("{{ arq_fonte }}");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:{{ cor.primaria }};--s:{{ cor.secundaria }};--f1:{{ cor.fundo1 }};--f2:{{ cor.fundo2 }};--t:{{ cor.texto }};--sp:{{ cor.sobre_primaria }}}
+html,body{width:{{ W }}px;height:{{ H }}px;overflow:hidden;background:var(--f1)}
+body{font-family:"{{ fonte }}",sans-serif;color:var(--t);-webkit-font-smoothing:antialiased}
+#root{position:relative;width:{{ W }}px;height:{{ H }}px;overflow:hidden}
+.abs{position:absolute}
+#fundo{inset:0;background:linear-gradient(135deg,var(--f1),var(--f2))}
+.luz{border-radius:50%}
+#conteudo{inset:0}
+.centro{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 160px {{ base }}px}
+.logo{max-width:420px;max-height:220px;margin-bottom:44px}
+.selo{width:150px;height:150px;border-radius:38px;margin-bottom:44px;background:var(--p);color:var(--sp);display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:800;box-shadow:0 30px 80px #0005}
+h1{font-size:{{ px(118) }}px;line-height:1.06;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:{{ px(84) }}px;line-height:1.1;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.sub{font-size:{{ px(44) }}px;line-height:1.35;font-weight:450;opacity:.86;margin-top:30px;max-width:1400px;text-wrap:balance}
+.traco{width:120px;height:8px;border-radius:4px;background:var(--s);margin-top:40px}
+.topicos{list-style:none;display:flex;flex-direction:column;gap:26px;margin-top:52px;text-align:left}
+.topicos li{display:flex;align-items:center;gap:26px;font-size:{{ px(48) }}px;line-height:1.2;font-weight:600}
+.topicos li::before{content:"";flex:none;width:20px;height:20px;border-radius:6px;background:var(--s)}
+.chamada{margin-top:48px;background:var(--s);color:{{ cor.sobre_secundaria }};border-radius:24px;padding:26px 56px;font-size:{{ px(48) }}px;font-weight:750}
+.final{inset:0;display:flex;align-items:center;justify-content:center;gap:110px;padding:0 140px {{ base }}px}
+.final .txt{max-width:1080px;display:flex;flex-direction:column;align-items:flex-start}
+.qr{background:#fff;border-radius:36px;padding:34px;box-shadow:0 40px 100px #0006;flex:none}
+.qr img{display:block;width:380px;height:380px;image-rendering:pixelated}
+.faixa{left:{{ jan.x }}px;right:{{ jan.x }}px;top:0;height:{{ jan.y }}px;display:flex;align-items:center;gap:24px}
+.faixa::before{content:"";width:12px;height:56px;border-radius:6px;background:var(--s)}
+.faixa b{font-size:{{ px(50) }}px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.janela{overflow:hidden;background:#fff;box-shadow:0 50px 120px #0007,0 0 0 1px #ffffff22}
+.lado{left:170px;top:0;bottom:{{ base }}px;width:{{ jan.x - 290 }}px;display:flex;flex-direction:column;justify-content:center}
+.zoom{left:0;top:0;transform-origin:0 0;width:{{ jan.w }}px;height:{{ jan.h }}px}
+.zoom video{display:block;width:100%;height:100%;object-fit:cover}
+.anel{border:5px solid var(--s);border-radius:16px;box-shadow:0 0 0 4000px #0a102066,0 0 34px var(--s);opacity:0}
+.onda{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:var(--s);opacity:0}
+#cursor{left:0;top:0;opacity:0;filter:drop-shadow(0 4px 6px #0007)}
+.leg{left:0;right:0;bottom:34px;text-align:center}
+.leg span{display:inline-block;background:#0a0f1ce0;color:#fff;font-size:{{ leg_px }}px;line-height:1.28;font-weight:600;padding:{{ (leg_px*0.24)|int }}px {{ (leg_px*0.62)|int }}px;border-radius:18px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{ dur }}" data-width="{{ W }}" data-height="{{ H }}">
+<div id="fundo" class="abs">
+  <div class="abs luz" id="luz1" style="left:-520px;top:-620px;width:1500px;height:1500px;opacity:.55;background:radial-gradient(closest-side,var(--p),transparent)"></div>
+  <div class="abs luz" id="luz2" style="right:-560px;bottom:-760px;width:1600px;height:1600px;opacity:.3;background:radial-gradient(closest-side,var(--s),transparent)"></div>
+</div>
+<div id="conteudo" class="abs">
+{% if c.tipo == 'abertura' or c.tipo == 'texto' %}
+  <div class="abs centro">
+    {% if c.tipo == 'abertura' %}{% if logo %}<img class="logo ent" src="{{ logo }}">{% else %}<div class="selo ent">{{ nome[0]|upper }}</div>{% endif %}
+    <h1 class="ent">{{ c.titulo }}</h1>{% else %}<h2 class="ent">{{ c.titulo }}</h2>{% endif %}
+    {% if c.subtitulo %}<p class="sub ent">{{ c.subtitulo }}</p>{% endif %}
+    {% if topicos %}<ul class="topicos">{% for t in topicos %}<li id="top{{ loop.index0 }}">{{ t.texto }}</li>{% endfor %}</ul>{% elif not c.subtitulo or c.tipo == 'abertura' %}<div class="traco ent"></div>{% endif %}
+  </div>
+{% elif c.tipo == 'encerramento' %}
+  <div class="abs final">
+    <div class="txt">
+      {% if logo %}<img class="logo ent" src="{{ logo }}">{% else %}<div class="selo ent">{{ nome[0]|upper }}</div>{% endif %}
+      <h2 class="ent">{{ c.titulo }}</h2>
+      {% if c.subtitulo %}<p class="sub ent">{{ c.subtitulo }}</p>{% endif %}
+      {% if c.chamada %}<div class="chamada ent">{{ c.chamada }}</div>{% endif %}
+    </div>
+    {% if qr %}<div class="qr ent"><img src="{{ qr }}"></div>{% endif %}
+  </div>
+{% else %}
+  {% if jan.moldura == 'celular' %}
+  <div class="abs lado">
+    {% if c.titulo %}<h2 class="ent">{{ c.titulo }}</h2>{% endif %}
+    {% if c.subtitulo %}<p class="sub ent">{{ c.subtitulo }}</p>{% endif %}
+    {% if topicos %}<ul class="topicos">{% for t in topicos %}<li id="top{{ loop.index0 }}">{{ t.texto }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  <div id="janela" class="abs" style="left:{{ jan.x - 16 }}px;top:{{ jan.y - 16 }}px;padding:16px;background:#0b0f19;border-radius:66px;box-shadow:0 50px 120px #0008,0 0 0 2px #ffffff30">
+  {% else %}
+  {% if c.titulo and jan.moldura != 'cheia' %}<div class="abs faixa ent"><b>{{ c.titulo }}</b></div>{% endif %}
+  <div id="janela" class="abs" style="left:{{ jan.x }}px;top:{{ jan.y }}px">
+  {% endif %}
+    <div class="janela" style="position:relative;width:{{ jan.w }}px;height:{{ jan.h }}px;border-radius:{{ jan.raio }}px">
+      <div id="zoom" class="abs zoom">
+        <video id="tela" class="clip" src="tela.mp4" muted playsinline data-start="0" data-duration="{{ dur_video }}" {% if inicio_video %}data-media-start="{{ inicio_video }}"{% endif %} data-track-index="0"></video>
+        {% for a in aneis %}<div class="abs anel" id="anel{{ loop.index0 }}" style="left:{{ a.x }}px;top:{{ a.y }}px;width:{{ a.w }}px;height:{{ a.h }}px"></div>{% endfor %}
+        {% for o in ondas %}<div class="abs onda" id="onda{{ loop.index0 }}" style="left:{{ o.x }}px;top:{{ o.y }}px"></div>{% endfor %}
+        <div id="cursor" class="abs">{% if jan.moldura == 'celular' %}<div style="width:44px;height:44px;margin:-22px;border-radius:50%;background:#0a0f1c66;border:3px solid #fff"></div>{% else %}<svg width="38" height="46" viewBox="0 0 24 29"><path d="M2 1v22l6-5.6 3.9 9.1 4-1.7-3.9-8.9h8.3z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>{% endif %}</div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+</div>
+{% for l in legendas %}<div class="abs leg clip" id="leg{{ loop.index0 }}" data-start="{{ l.inicio }}" data-duration="{{ (l.fim - l.inicio)|round(3) }}" data-track-index="5"><span>{% for x in l.linhas %}{{ x }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span></div>
+{% endfor %}
+</div>
+<script>
+const D={{ dur }}, tl=gsap.timeline({paused:true}), suave=t=>t*t*(3-2*t);
+const ent={{ anim_ent|tojson }};
+const sai={{ anim_sai|tojson }};
+// As luzes voltam à posição inicial no fim: o fundo continua igual entre uma cena e outra.
+tl.to("#luz1",{x:130,y:80,duration:D/2,ease:"sine.inOut",yoyo:true,repeat:1},0);
+tl.to("#luz2",{x:-120,y:-70,duration:D/2,ease:"sine.inOut",yoyo:true,repeat:1},0);
+if(Object.keys(ent).length){
+  document.querySelectorAll(".ent").forEach((e,i)=>tl.from(e,{...ent,duration:.7,ease:"power3.out"},.05+i*.13));
+  if(document.querySelector("#janela")) tl.from("#janela",{...ent,duration:.8,ease:"power3.out"},.05);
+}
+if(Object.keys(sai).length) tl.to("#conteudo",{...sai,duration:.38,ease:"power2.in"},D-.4);
+{{ topicos|tojson }}.forEach((t,i)=>tl.from("#top"+i,{opacity:0,x:-50,duration:.5,ease:"power3.out"},t.t));
+{{ zooms|tojson }}.forEach(z=>tl.to("#zoom",{x:z.x,y:z.y,scale:z.s,duration:.9,ease:"power2.inOut"},z.t));
+{{ aneis|tojson }}.forEach((a,i)=>{tl.fromTo("#anel"+i,{opacity:0,scale:1.12},{opacity:1,scale:1,duration:.4,ease:"power2.out"},a.t);tl.to("#anel"+i,{opacity:0,duration:.35},a.t+a.d)});
+{{ ondas|tojson }}.forEach((o,i)=>tl.fromTo("#onda"+i,{opacity:.65,scale:.2},{opacity:0,scale:1.7,duration:.6,ease:"power2.out",immediateRender:false},o.t));
+{{ cursor|tojson }}.forEach((m,i)=>{
+  if(!i) tl.set("#cursor",{x:m.x0,y:m.y0},0).to("#cursor",{opacity:1,duration:.25},Math.max(0,m.t-.3));
+  tl.to("#cursor",{x:m.x,y:m.y,duration:m.d,ease:suave},m.t)});
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script>
+</body>
+</html>

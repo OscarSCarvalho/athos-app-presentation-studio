@@ -1,0 +1,2 @@
+"""Athos App Presentation Studio."""
+__version__ = "1.0.0"

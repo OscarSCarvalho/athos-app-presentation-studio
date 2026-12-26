@@ -1,0 +1,48 @@
+# Modelo: Apresentação institucional. Troque os textos pelos do seu aplicativo. Campos explicados em guias/roteiro.md
+perfil: institucional
+voz: feminina
+trilha: padrao
+marca:
+  nome: Nome do App
+  cor_primaria: "#1d4ed8"
+  cor_secundaria: "#f59e0b"
+app:
+  url: https://exemplo.com
+cenas:
+  - id: 01-abertura
+    tipo: abertura
+    objetivo: Apresentar o propósito
+    titulo: Nome do App
+    subtitulo: O propósito em uma linha
+    narracao: Toda boa ideia começa com o desejo de ajudar pessoas.
+  - id: 02-proposito
+    tipo: texto
+    objetivo: Explicar para quem existe
+    titulo: Feito para pessoas
+    topicos: [Quem usa, O que muda, Por que importa]
+    narracao: O Nome do App nasceu para pessoas. Para quem usa. Para o que muda no dia a dia. E porque isso importa.
+    transicao: subir
+  - id: 03-aplicativo
+    tipo: tela
+    objetivo: Mostrar o aplicativo
+    titulo: Conheça o aplicativo
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: É simples de usar e está sempre à mão.
+    acoes: []
+  - id: 04-na-pratica
+    tipo: tela
+    objetivo: Mostrar a contribuição na prática
+    titulo: Na prática
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Veja como ele ajuda na prática.
+    acoes: []
+  - id: 05-final
+    tipo: encerramento
+    objetivo: Chamar para a ação
+    titulo: Faça parte
+    chamada: Conheça mais
+    link: https://exemplo.com
+    duracao: 7
+    narracao: Nome do App. Venha fazer parte.

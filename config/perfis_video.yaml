@@ -1,0 +1,36 @@
+lancamento:
+  nome: Apresentação de lançamento
+  objetivo: Despertar interesse e apresentar o produto
+  duracao: [60, 180]
+  escala_texto: 1.0
+  legenda_px: 44
+  ritmo: rápido, cenas de 6 a 14 segundos
+comercial:
+  nome: Demonstração comercial
+  objetivo: Mostrar funcionalidades, diferenciais e benefícios a possíveis clientes
+  duracao: [120, 300]
+  escala_texto: 1.0
+  legenda_px: 44
+  ritmo: médio, cenas de 10 a 20 segundos
+institucional:
+  nome: Apresentação institucional
+  objetivo: Apresentar o aplicativo, sua proposta e sua importância
+  duracao: [120, 300]
+  escala_texto: 1.0
+  legenda_px: 44
+  ritmo: calmo, cenas de 10 a 20 segundos
+tutorial:
+  nome: Tutorial de utilização
+  objetivo: Ensinar o público a usar as funcionalidades
+  duracao: [180, 600]
+  escala_texto: 1.0
+  legenda_px: 44
+  ritmo: calmo, um passo por cena
+telao:
+  nome: Apresentação para telão
+  objetivo: Apresentar presencialmente em igrejas, eventos, reuniões e auditórios
+  duracao: [120, 480]
+  escala_texto: 1.2
+  legenda_px: 54
+  ritmo: calmo, textos curtos e grandes, cenas de 8 a 18 segundos
+  gravacao: {largura: 1120, altura: 630}   # janela menor deixa o texto do aplicativo maior no telão

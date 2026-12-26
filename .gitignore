@@ -1,0 +1,6 @@
+.venv/
+motor/node_modules/
+recursos/kokoro/
+__pycache__/
+*.log
+athos-app-presentation-studio/

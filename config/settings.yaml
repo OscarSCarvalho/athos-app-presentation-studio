@@ -1,0 +1,30 @@
+# Configuração central. Vale para todas as produções.
+pasta_producoes: ""        # vazio = pasta "athos-producoes" ao lado da pasta pessoal do usuário
+video:
+  largura: 1920
+  altura: 1080
+  fps: 30
+gravacao:
+  largura: 1280            # tamanho da janela do aplicativo, em pixels CSS
+  altura: 720
+  escala: 2                # 2 = grava em 2560x1440, para o zoom continuar nítido
+  celular: {largura: 390, altura: 844, escala: 2.5}
+  espera_carregar: 1.0     # segundos após abrir a página, fora da gravação
+  limite_acao: 10          # segundos até desistir de um elemento
+audio:
+  taxa: 48000
+  lufs: -16
+  pico: -1.5
+  trilha_db: -20           # volume da trilha em relação à voz
+  efeitos_db: -16
+cena:
+  entrada: 0.6             # silêncio antes da fala
+  saida: 0.7               # silêncio depois da fala
+legenda:
+  max_caracteres_linha: 50
+  max_linhas: 1             # uma linha deixa o aplicativo livre; use 2 para menos trocas
+  max_cps: 17
+seguranca:
+  # Cliques em elementos com estas palavras são recusados, salvo "permitir: true" na ação.
+  palavras_bloqueadas: [excluir, deletar, apagar, remover, pagar, comprar, finalizar compra, enviar, publicar, transferir, cancelar assinatura, encerrar conta, delete, remove, pay, buy, send, publish]
+  bloquear_metodos: [DELETE]

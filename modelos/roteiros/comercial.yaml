@@ -1,0 +1,63 @@
+# Modelo: Demonstração comercial. Troque os textos pelos do seu aplicativo. Campos explicados em guias/roteiro.md
+perfil: comercial
+voz: feminina
+trilha: padrao
+marca:
+  nome: Nome do App
+  cor_primaria: "#1d4ed8"
+  cor_secundaria: "#f59e0b"
+app:
+  url: https://exemplo.com
+cenas:
+  - id: 01-abertura
+    tipo: abertura
+    objetivo: Prender a atenção de quem decide
+    titulo: Nome do App
+    subtitulo: O resultado que o cliente busca
+    narracao: Quanto tempo a sua equipe perde com tarefas repetidas?
+  - id: 02-problema
+    tipo: texto
+    objetivo: Mostrar o custo do problema
+    titulo: O custo de continuar assim
+    topicos: [Tempo perdido, Informação espalhada, Decisão no escuro]
+    narracao: O custo aparece todo dia. É tempo perdido. É informação espalhada. É decisão no escuro.
+    transicao: subir
+  - id: 03-solucao
+    tipo: tela
+    objetivo: Apresentar a solução
+    titulo: A solução
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: O Nome do App reúne tudo isso em uma tela.
+    acoes: []
+  - id: 04-funcao-1
+    tipo: tela
+    objetivo: Ligar a primeira função a um ganho
+    titulo: Primeiro ganho
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Diga o ganho. Depois mostre a função.
+    acoes: []
+  - id: 05-funcao-2
+    tipo: tela
+    objetivo: Ligar a segunda função a um ganho
+    titulo: Segundo ganho
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Diga o ganho. Depois mostre a função.
+    acoes: []
+  - id: 06-diferenciais
+    tipo: texto
+    objetivo: Mostrar diferenciais comprovados
+    titulo: Por que o Nome do App
+    topicos: [Diferencial 1, Diferencial 2, Diferencial 3]
+    narracao: Diferencial um. Diferencial dois. Diferencial três.
+    transicao: subir
+  - id: 07-final
+    tipo: encerramento
+    objetivo: Chamar para a ação
+    titulo: Veja na sua empresa
+    chamada: Agende uma demonstração
+    link: https://exemplo.com
+    duracao: 7
+    narracao: Agende uma demonstração e veja funcionando na sua empresa.

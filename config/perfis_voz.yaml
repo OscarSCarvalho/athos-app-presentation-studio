@@ -1,0 +1,5 @@
+# Vozes brasileiras do Kokoro. Para usar outro motor, crie um arquivo em
+# studio/motores_voz/ e informe o nome dele em "motor".
+feminina: {motor: kokoro, voz: pf_dora, velocidade: 1.0, pausa: 0.35}
+masculina: {motor: kokoro, voz: pm_alex, velocidade: 1.0, pausa: 0.35}
+masculina2: {motor: kokoro, voz: pm_santa, velocidade: 1.0, pausa: 0.35}

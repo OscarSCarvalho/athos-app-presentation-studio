@@ -1,0 +1,56 @@
+# Modelo: Tutorial de utilização. Troque os textos pelos do seu aplicativo. Campos explicados em guias/roteiro.md
+perfil: tutorial
+voz: feminina
+trilha: padrao
+marca:
+  nome: Nome do App
+  cor_primaria: "#1d4ed8"
+  cor_secundaria: "#f59e0b"
+app:
+  url: https://exemplo.com
+cenas:
+  - id: 01-abertura
+    tipo: abertura
+    objetivo: Dizer o que a pessoa vai aprender
+    titulo: Nome do App
+    subtitulo: Aprenda em poucos minutos
+    narracao: Neste vídeo, você vai aprender a usar o Nome do App, passo a passo.
+  - id: 02-passo-1
+    tipo: tela
+    objetivo: Ensinar o primeiro passo
+    titulo: 1. Primeiro passo
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Primeiro, faça isto.
+    acoes: []
+  - id: 03-passo-2
+    tipo: tela
+    objetivo: Ensinar o segundo passo
+    titulo: 2. Segundo passo
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Agora, faça isto.
+    acoes: []
+  - id: 04-passo-3
+    tipo: tela
+    objetivo: Ensinar o terceiro passo
+    titulo: 3. Terceiro passo
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Por fim, faça isto.
+    acoes: []
+  - id: 05-resumo
+    tipo: texto
+    objetivo: Fixar o conteúdo
+    titulo: Resumo
+    topicos: [Primeiro passo, Segundo passo, Terceiro passo]
+    narracao: Vamos recapitular. Primeiro passo. Segundo passo. Terceiro passo.
+    transicao: subir
+  - id: 06-final
+    tipo: encerramento
+    objetivo: Chamar para a ação
+    titulo: Agora é a sua vez
+    chamada: Abra o aplicativo
+    link: https://exemplo.com
+    duracao: 6
+    narracao: Pronto! Agora é a sua vez de experimentar.

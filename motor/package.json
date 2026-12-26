@@ -1,0 +1,9 @@
+{
+  "name": "athos-motor",
+  "private": true,
+  "description": "Motor de animação travado em versão testada",
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.75"
+  }
+}

@@ -1,0 +1,56 @@
+# Modelo: Apresentação de lançamento. Troque os textos pelos do seu aplicativo. Campos explicados em guias/roteiro.md
+perfil: lancamento
+voz: feminina
+trilha: padrao
+marca:
+  nome: Nome do App
+  cor_primaria: "#1d4ed8"
+  cor_secundaria: "#f59e0b"
+app:
+  url: https://exemplo.com
+cenas:
+  - id: 01-abertura
+    tipo: abertura
+    objetivo: Despertar interesse com uma pergunta
+    titulo: Nome do App
+    subtitulo: A promessa em uma linha
+    narracao: E se você pudesse resolver isso em poucos toques? Conheça o Nome do App.
+  - id: 02-problema
+    tipo: texto
+    objetivo: Mostrar a necessidade
+    titulo: Hoje é assim
+    topicos: [Primeiro incômodo, Segundo incômodo, Terceiro incômodo]
+    narracao: Hoje, o dia a dia é complicado. Primeiro incômodo. Segundo incômodo. Terceiro incômodo.
+    transicao: subir
+  - id: 03-visao-geral
+    tipo: tela
+    objetivo: Apresentar o aplicativo
+    titulo: Tudo em um só lugar
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Com o Nome do App, tudo fica em um só lugar.
+    acoes: []
+  - id: 04-destaque-1
+    tipo: tela
+    objetivo: Demonstrar a principal função
+    titulo: O principal benefício
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Diga o benefício. Depois mostre a função.
+    acoes: []
+  - id: 05-destaque-2
+    tipo: tela
+    objetivo: Demonstrar a segunda função
+    titulo: O segundo benefício
+    url: /
+    na_tela: Descreva o que aparece
+    narracao: Diga o benefício. Depois mostre a função.
+    acoes: []
+  - id: 06-final
+    tipo: encerramento
+    objetivo: Chamar para a ação
+    titulo: Comece hoje mesmo
+    chamada: Acesse agora
+    link: https://exemplo.com
+    duracao: 6
+    narracao: Nome do App. Acesse agora e comece hoje mesmo!
