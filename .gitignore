@@ -4,3 +4,6 @@ recursos/kokoro/
 __pycache__/
 *.log
 athos-app-presentation-studio/
+.pytest_cache/
+_guardado-*/
+_pacote/
