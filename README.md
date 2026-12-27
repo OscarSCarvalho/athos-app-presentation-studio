@@ -77,6 +77,10 @@ Para mudar uma parte, basta pedir: "na cena 4, fale mais devagar". Só o que mud
 - O formato é sempre horizontal, 16:9.
 - A narração usa as três vozes brasileiras do Kokoro. Siglas e nomes próprios podem precisar de ajuste de pronúncia.
 
+## Licença
+
+O código deste projeto usa a [licença MIT](LICENSE): você pode usar, modificar e distribuir, inclusive em trabalhos comerciais, mantendo o aviso de autoria.
+
 ## Licenças de terceiros
 
 O instalador baixa estes componentes; cada um mantém a própria licença.
