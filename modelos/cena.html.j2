@@ -112,6 +112,12 @@ if(Object.keys(sai).length) tl.to("#conteudo",{...sai,duration:.38,ease:"power2.
 {{ cursor|tojson }}.forEach((m,i)=>{
   if(!i) tl.set("#cursor",{x:m.x0,y:m.y0},0).to("#cursor",{opacity:1,duration:.25},Math.max(0,m.t-.3));
   tl.to("#cursor",{x:m.x,y:m.y,duration:m.d,ease:suave},m.t)});
+{%- if jan.moldura == 'celular' %}
+// No celular, o círculo do toque some depois de tocar, para não cobrir o texto do botão.
+{ const mov={{ cursor|tojson }};
+  {{ ondas|tojson }}.forEach(o=>{const p=mov.find(m=>m.t>o.t-.05); if(p&&p.t-o.t<1.2) return;
+    tl.to("#cursor",{opacity:0,duration:.3},o.t+.3); if(p) tl.to("#cursor",{opacity:1,duration:.25},p.t-.25)}); }
+{%- endif %}
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
 </script>
 </body>

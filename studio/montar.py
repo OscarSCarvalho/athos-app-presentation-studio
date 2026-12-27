@@ -292,13 +292,15 @@ def audio_final(proj, roteiro, quadros):
               "[t][chave]sidechaincompress=threshold=0.02:ratio=6:attack=60:release=700[tb];[v][tb][e]amix=3:normalize=0[m]")
     saida = pa / "_mistura.wav"
     alvo = f"loudnorm=I={a['lufs']}:TP={a['pico']}:LRA=11"
-    ffmpeg(*ent, "-filter_complex", f + f";[m]{alvo}:print_format=json,aresample=48000[s]", "-map", "[s]", "-t", f"{total:.4f}",
+    # O loudnorm engole o último pedaço do som: o silêncio extra garante a duração exata, cortada em -t.
+    folga = "apad=pad_dur=1"
+    ffmpeg(*ent, "-filter_complex", f + f";[m]{folga},{alvo}:print_format=json,aresample=48000[s]", "-map", "[s]", "-t", f"{total:.4f}",
            "-c:a", "pcm_s24le", saida, oque="Mixagem")
     r = ffmpeg("-i", saida, "-af", f"{alvo}:print_format=json", "-f", "null", "-", oque="Medição de volume")
     m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     normal = pa / "_final.wav"
-    ffmpeg("-i", saida, "-af", f"{alvo}:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
-           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample=48000", "-c:a", "pcm_s24le", normal, oque="Ajuste de volume")
+    ffmpeg("-i", saida, "-af", f"{folga},{alvo}:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample=48000", "-t", f"{total:.4f}", "-c:a", "pcm_s24le", normal, oque="Ajuste de volume")
     for x in ("_voz.wav", "_efeitos.wav", "_mistura.wav"):
         (pa / x).unlink()
     return normal, legendas
